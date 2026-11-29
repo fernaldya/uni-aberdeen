@@ -72,17 +72,24 @@ Null and alternate hypothesis is defined at the start, followed with the statist
     \item If the p-value is less than 0.05 ($< 0.05$), then the null hypothesis is rejected, or the result is statistically significant
     \item If the p-value is greater than or equal to 0.05 ($\geq 0.05$), then there is not enough evidence to reject the null hypothesis, or the result is not statistically significant
 \end{itemize}
-
+\mbox{}\\
 Some common errors in hypothesis testing is the type I or type II errors:
 \begin{itemize}
     \item Type I error: Rejecting the null hypothesis when it is true (False positive)
     \item Type II error: Not rejecting the alternative hypothesis when it is false (False negative)
 \end{itemize}
+\mbox{}\\
+A term that appears often in statistical testing is the \textbf{degrees of freedom, or df}, it is the number of independent informations that are free once parameters are fixed. This is obtained differently depending on the statistical test done.
 
 \pagebreak
 \section{Parametric tests: t-test and ANOVA}
+In a t-test, the t-value or t-statistic determines the signal to noise ratio, where if the t-statistics is
+\begin{itemize}
+    \item \textbf{Near 0}: Sample data matches closely to the null hypothesis (No difference)
+    \item \textbf{Large value}: Large variation in the sample, indicating a difference or stronger evidence to reject the null hypothesis; The positive or negative sign only indicates the direction of the ratio
+\end{itemize}
 \subsection{One sample t-test}
-\textbf{One continuous variable} that you want to compare against a pre-specified value. E.g. Test whether the mean diastolic BP is equal to 75 mmHg. The null hypothesis would be \textit{The mean diastolic BP equals 75 mmHg in the population}. The assumption for this test is:
+\textbf{One continuous variable} that you want to compare against a pre-specified value. E.g. Test whether the mean diastolic BP is equal to 75 mmHg. The null hypothesis would be \textit{The mean diastolic BP equals 75 mmHg in the population}. The degrees of freedom here is obtained by subtracting 1 from the total sample size, $df = n - 1$. The assumption for this test is:
 \begin{itemize}
     \item The continuous variable is normally distributed: Tested by plotting the histogram
 \end{itemize}
@@ -95,7 +102,7 @@ To interpret the results from SPSS,
 \end{itemize}
 
 \subsection{Independent samples t-test}
-\textbf{One continuous variable and a binary variable} that splits it into two groups. To coompare the mean of the continuous variable between the two groups. E.g. Total cholesterol between male and female is the same (the difference between the total cholesterol of male and female is 0). The assumptions for this test are:
+\textbf{One continuous variable and a binary variable} that splits it into two groups. To coompare the mean of the continuous variable between the two groups. E.g. Total cholesterol between male and female is the same (the difference between the total cholesterol of male and female is 0). The degrees of freedom here is obtained by subtracting 1 from the total sample size, $df = n_1 + n_2 - 2$. The assumptions for this test are:
 \begin{itemize}
     \item The two groups are Independent of one another
     \item The continuous variable is normally distributed in both groups: Histogram for both groups
@@ -136,6 +143,13 @@ To interpret the results from SPSS,
     \item Check the levene's test for significance, if not significant, proceed; If not use the Kruskal-Wallis test
     \item Check the ANOVA p-value, if significant, check the post-hoc test for which groups are different and by how mnuch
 \end{itemize}
+\mbox{}\\
+Some notes on the ANOVA test around its jargons:
+\begin{itemize}
+    \item \textbf{Sum of squares, SS} this measures the variation (total spread) between the data where bigger value means more variation, and $\frac{SS_{\text{between}}}{SS_{\text{total}}}$ gives the proportion of total variation that comes from the grouping factor (e.g. 0.80 means 80\% of the variation is tied to the groups)
+    \item \textbf{Mean squares, MS} is obtained from dividing SS with the degrees of freedom \textit{df}, which gives the average variance to account for when there is more of one category than the other
+    \item \textbf{F-ratio} is obtained from $\frac{MS_{\text{between}}}{MS_{\text{within}}}$, which gives the ratio of the group differences, the closer to 1 means group differences have no effect
+\end{itemize} 
 
 \pagebreak
 \section{Non-parametric tests}
@@ -177,5 +191,99 @@ To interpret the results from SPSS,
     \item Check the p-value
     \item Compare the medians and IQR or the mean rank
 \end{itemize}
+
+\pagebreak
+\section{Categorical data testing}
+The degrees of freedom in categorical data testing (or chi-square) is obtained from $df = (\text{rows} - 1) \times (\text{columns} - 1)$.
+\subsection{Pearson's Chi-squared}
+\textbf{Two independent categorical variables that form an rxc contingency table} where r is the nunber of rows and c is the number of columns, i.e. At least one of the variable has more than two categories. The hypothesis is usually \textit{There is no association between x and y in the population}, which in the final interpretation can be worded as there being equal proportions. The assumptions for this test are:
+\begin{itemize}
+    \item Independent observations
+    \item No more than 20\% cells have an expected count of less than 5
+    \item No cell has an expected count of less than 1
+\end{itemize}
+
+To interpret the results from SPSS,
+\begin{itemize}
+    \item Check the assumption below the table for any violations
+    \item Check p-value
+\end{itemize}
+
+\subsection{Chi-squared test for trend}
+\textbf{Two independent categorical variables where one is binary and the other is ordinal}. The assumptions for this test is the same as the pearson's chi-square test:
+\begin{itemize}
+    \item Independent observations
+    \item No more than 20\% cells have an expected count of less than 5
+    \item No cell has an expected count of less than 1
+\end{itemize}
+
+To interpret the results from SPSS,
+\begin{itemize}
+    \item Check the assumption below the table for any violations
+    \item Check p-value of the \textit{Linear by linear association} row
+\end{itemize}
+
+\subsection{Continuity corrected chi-square or Fisher's exact test (Binary and binary variables)}
+\textbf{Continuity corrected chi-square is for two binary variables} that does not violate any of the assumptions, whereas \textbf{Fisher's exact test is when the assumptions are not met}. The assumptions for the continuity corrected test are:
+\begin{itemize}
+    \item Independent groups
+    \item All four cells have an expected count of greater than 5 (Tbis is similar to the previous chi-square tests)
+\end{itemize}
+
+To interpret the results from SPSS,
+\begin{itemize}
+    \item Check the assumption below the table for any violations
+    \item Check p-value of the Continuity correction row (\textbf{If assumption is met}), otherwise check the Fisher's exact test row
+\end{itemize}
+
+
+\pagebreak
+\section{Correlation}
+Correlation measures the degree of association between two continuous variables
+\subsection{Pearson's correlation}
+Pearson's correlation specifically measures the \textbf{linear} relationship between two variables. The null hypothesis is typically written as \textit{There is no \textbf{linear} association between the two variables in the population}. The assumptions for Pearson's correlation are:
+\begin{itemize}
+    \item Both variables are numerical
+    \item At least \textbf{one} variable is normally distributed
+\end{itemize}
+\mbox{}\\
+The interpretation of pearson's correlation is dependant on the \textbf{r} value, where the value indicates the magnitude of the relationship and the sign gives the direction:
+\begin{itemize}
+    \item Positive correlation: $0 < r \leq 1$
+    \item No correlation: $r = 0$
+    \item Negative correlation: $-1 \leq r < 0$
+\end{itemize}
+
+\subsection{Spearman's rank correlation}
+Spearman's rank correlation measures \textbf{any monotonic} relationship between two variables. The null hypothesis instead of specifically mentioning \textbf{linear relationship}, it should just mention association. The assumption for this test is (normality is not required):
+\begin{itemize}
+    \item At least one variable should be continuous (the other can be ordinal)
+\end{itemize}
+
+\pagebreak
+\section{Linear regression}
+Linear regression measures the relationship between the independent variable(s) (X or Xs if multiple) against the dependant variable (Y). It is typically used to predict the dependant given the specific parameters of the independent variable. Simple linear regression is typically denoted by,
+\begin{equation*}
+    Y = \beta_0 + \beta_1 X_1 + e
+\end{equation*}
+or for multiple linear regression,
+\begin{equation*}
+    Y = \beta_0 + \beta_1 X_1 +\beta_2 X_2 + ... + \beta_n X_n + e
+\end{equation*}
+The assumptions for the linear regression test are and is typically checked after running the regression test:
+\begin{itemize}
+    \item Linear relationship between the independent variable(s) and the dependant (Y) -\> Checked by correlation or scatterplot of X(s) and Y \textbf{OR} scatterplot of the normalised predicted values against the dependant values
+    \item Normal distribution of the residuals -\> Checked by histogram of residuals or from the P-P plot
+    \item Constant variance -\> Checked by scatterplot of residuals against normalised predicted
+    \item Independent observations
+\end{itemize}
+\mbox{}\\
+To interpret the results in general,
+\begin{itemize}
+    \item $R^2$ gives the coefficient of variation or how much of the variability in Y can be explained by the model
+    \item ANOVA divides the overall variation into the variation explained by the model and the residual and compares them where if it is significant (significant p-value or ANOVA F $>$ 4) then the model is informative
+\end{itemize}
+
+
 
 \end{document}
