@@ -3,6 +3,7 @@
 \usepackage{graphicx}
 \usepackage{float}
 \usepackage{hyperref}
+\usepackage{multirow}
 \usepackage[en-GB]{datetime2}
 \DTMlangsetup[en-GB]{ord=omit}
 \hypersetup{
@@ -280,8 +281,57 @@ The assumptions for the linear regression test are and is typically checked afte
 \mbox{}\\
 To interpret the results in general,
 \begin{itemize}
-    \item $R^2$ gives the coefficient of variation or how much of the variability in Y can be explained by the model
+    \item $R^2$ gives the coefficient of variation or how much of the variability in Y can be explained by the model; Read the $R^2$ in simple linear regression; Read the Adjusted $R^2$ in multiple linear regerssion
     \item ANOVA divides the overall variation into the variation explained by the model and the residual and compares them where if it is significant (significant p-value or ANOVA F $>$ 4) then the model is informative
+    \item Read the \textbf{Unstandardized Coefficients / B} column for the predictor coefficients for the model
+    \item The 95\% confidence interval ($= B \pm 1.96 \times SE$ if not given) gives the range of value the population parameter will likely be in
+\end{itemize}
+
+\pagebreak
+\section{Relative risk (RR) and Odds ratio (OR)}
+\subsection{Relative Risk}
+Relative risk (RR) is used to compare the \textbf{risk of an event between two groups}, typically comparing the proportion of the outcome \textbf{between} the exposure groups (e.g. 25.2\% of non-smoking mothers had low birth weight compared to 40.5\% of the smoking mothers). From this, the relative risk would be
+\begin{equation*}
+    RR = \frac{0.252}{0.405} = 0.622
+\end{equation*}
+
+\subsection{Odds ratio}
+Odds ratio (OR) is used to compare the \textbf{odds of an exposure between those with and without the event}, typically comparing the proportion of the outcome \textbf{within} the exposure groups. Example below,
+
+\begin{table}[]
+\centering
+\begin{tabular}{|l|ll|l|}
+\hline
+\textbf{} & \multicolumn{2}{l|}{\textbf{Mother has history of hypertension}} & \multirow{2}{*}{Total} \\ \cline{1-3}
+                       & \multicolumn{1}{l|}{No} & Yes &     \\ \hline
+Birth weight $\geq$ 2500 g & \multicolumn{1}{l|}{125} & 5  & 130 \\ \hline
+Birth weight $<$ 2500 g  & \multicolumn{1}{l|}{52}  & 7  & 59  \\ \hline
+Total                  & \multicolumn{1}{l|}{177} & 12 & 189 \\ \hline
+\end{tabular}
+\label{tab:odds-ratio}
+\end{table}
+
+From this table, the odds can be obtained by
+\begin{itemize}
+    \item Odds of hypertension in normal birth weight $= \frac{5}{125} = 0.04$
+    \item Odds of hypertension in low birth weight $= \frac{7}{52} = 0.134$
+    \item Odds ratio $= \frac{0.134}{0.04} = 3.36$
+\end{itemize}
+\mbox{}
+Thus the odds ratio is 3.36 or the odds of hypertensive mother is over three times as much for a low birth weight baby than a normal birth weight baby.
+
+\section{Logistic regression}
+Logistic regression is when like linear regression but instead of a continuous dependant variable it predicts a binary variable. Within this course, the context is usually tied to odds ratio. To interpret the results in general,
+\begin{itemize}
+    \item The \textbf{Variables in the Equation} table gives the full overview of each predictors against the dependant; Read the \textbf{Exp(B)} for the odds ratio of each independent variable where the odds ratio can be interpreted
+        \begin{itemize}
+            \item OR $>$ 1: Factor is associated with increased odds (risk) of the outcome
+            \item OR = 1: Factor is not associated with the outcome
+            \item OR $<$ 1: Factor is associated with decreased odds (risk) of the outcome, or the factor is protective
+        \end{itemize}
+    \item The model's fit-ness towards the data can be checked by looking at \textbf{Omnibus Tests of Model Coefficients - Step 1 - Model - Sig.} to determine whether the model is statistically significant compared to the null model and \textbf{Model Summary - Step 1 - Nagelkerke R Square} to determine how much of the variability in Y can be explained by the model
+    \item The \textbf{Classification Table} gives the correct percentage of the model prediction of each outcome type and the overall percentage
+    \item The 95\% confidence interval ($= e^{B \pm 1.96 \times SE_B}$ if not given) gives the range of value for the odds ratio
 \end{itemize}
 
 
