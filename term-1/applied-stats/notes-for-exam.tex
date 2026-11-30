@@ -195,7 +195,8 @@ To interpret the results from SPSS,
 
 \pagebreak
 \section{Categorical data testing}
-The degrees of freedom in categorical data testing (or chi-square) is obtained from $df = (\text{rows} - 1) \times (\text{columns} - 1)$.
+The degrees of freedom in categorical data testing (or chi-square) is obtained from $df = (\text{rows} - 1) \times (\text{columns} - 1)$. The $\chi^2$ statistic is the sum of the squared differences between the observed frequency and its associated expected frequency divided by the expected frequency, where the bigger the value the greater the difference between observed and expected frequencies.
+
 \subsection{Pearson's Chi-squared}
 \textbf{Two independent categorical variables that form an rxc contingency table} where r is the nunber of rows and c is the number of columns, i.e. At least one of the variable has more than two categories. The hypothesis is usually \textit{There is no association between x and y in the population}, which in the final interpretation can be worded as there being equal proportions. The assumptions for this test are:
 \begin{itemize}
@@ -294,6 +295,22 @@ Relative risk (RR) is used to compare the \textbf{risk of an event between two g
 \begin{equation*}
     RR = \frac{0.252}{0.405} = 0.622
 \end{equation*}
+\mbox{}
+Risk is usually split into two:
+\begin{itemize}
+    \item Risk of event in exposed group $ = \dfrac{\text{Number of event in exposed group}}{\text{Total number in exposed group}}$
+    \item Risk of event in not exposed group $ = \dfrac{\text{Number of event in not exposed group}}{\text{Total number in not exposed group}}$
+\end{itemize}
+and the relative risk is obtained by
+\begin{equation*}
+    \text{Relative risk, RR} = \dfrac{\text{Risk of event in exposed group}}{\text{Risk of event in not exposed group}}
+\end{equation*}
+where
+\begin{itemize}
+    \item RR = 1: The risk of event is the same in both groups
+    \item RR $>$ 1: The risk of event in exposed group is higher than in not exposed group
+    \item RR $<$ 1: The risk of event in exposed group is lower than in not exposed group
+\end{itemize}
 
 \subsection{Odds ratio}
 Odds ratio (OR) is used to compare the \textbf{odds of an exposure between those with and without the event}, typically comparing the proportion of the outcome \textbf{within} the exposure groups. Example below,
@@ -335,5 +352,12 @@ Logistic regression is when like linear regression but instead of a continuous d
 \end{itemize}
 
 
+\pagebreak
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{practical/stats-test-factsheet.png}
+    \caption{Stats tests}
+    \label{fig:stats-test}
+\end{figure}
 
 \end{document}
