@@ -238,6 +238,9 @@ To interpret the results from SPSS,
     \item Check p-value of the Continuity correction row (\textbf{If assumption is met}), otherwise check the Fisher's exact test row
 \end{itemize}
 
+\subsection{McNemar's test}
+\textbf{Two paired binary variables} (i.e. before and after categorical measurement), with an example null hypothesis  \textit{The proportion of people who smoke are the same at baseline and at ten-year follow-up}. The assumption for this test is the two groups being related or dependent.
+
 
 \pagebreak
 \section{Correlation}
@@ -249,7 +252,7 @@ Pearson's correlation specifically measures the \textbf{linear} relationship bet
     \item At least \textbf{one} variable is normally distributed
 \end{itemize}
 \mbox{}\\
-The interpretation of pearson's correlation is dependant on the \textbf{r} value, where the value indicates the magnitude of the relationship and the sign gives the direction:
+The interpretation of pearson's correlation is dependent on the \textbf{r} value, where the value indicates the magnitude of the relationship and the sign gives the direction:
 \begin{itemize}
     \item Positive correlation: $0 < r \leq 1$
     \item No correlation: $r = 0$
@@ -264,7 +267,7 @@ Spearman's rank correlation measures \textbf{any monotonic} relationship between
 
 \pagebreak
 \section{Linear regression}
-Linear regression measures the relationship between the independent variable(s) (X or Xs if multiple) against the dependant variable (Y). It is typically used to predict the dependant given the specific parameters of the independent variable. Simple linear regression is typically denoted by,
+Linear regression measures the relationship between the independent variable(s) (X or Xs if multiple) against the dependent variable (Y). It is typically used to predict the dependent given the specific parameters of the independent variable. Simple linear regression is typically denoted by,
 \begin{equation*}
     Y = \beta_0 + \beta_1 X_1 + e
 \end{equation*}
@@ -274,7 +277,7 @@ or for multiple linear regression,
 \end{equation*}
 The assumptions for the linear regression test are and is typically checked after running the regression test:
 \begin{itemize}
-    \item Linear relationship between the independent variable(s) and the dependant (Y) -\> Checked by correlation or scatterplot of X(s) and Y \textbf{OR} scatterplot of the normalised predicted values against the dependant values
+    \item Linear relationship between the independent variable(s) and the dependent (Y) -\> Checked by correlation or scatterplot of X(s) and Y \textbf{OR} scatterplot of the normalised predicted values against the dependent values
     \item Normal distribution of the residuals -\> Checked by histogram of residuals or from the P-P plot
     \item Constant variance -\> Checked by scatterplot of residuals against normalised predicted
     \item Independent observations
@@ -338,9 +341,9 @@ From this table, the odds can be obtained by
 Thus the odds ratio is 3.36 or the odds of hypertensive mother is over three times as much for a low birth weight baby than a normal birth weight baby.
 
 \section{Logistic regression}
-Logistic regression is when like linear regression but instead of a continuous dependant variable it predicts a binary variable. Within this course, the context is usually tied to odds ratio. To interpret the results in general,
+Logistic regression is when like linear regression but instead of a continuous dependent variable it predicts a binary variable. Within this course, the context is usually tied to odds ratio. To interpret the results in general,
 \begin{itemize}
-    \item The \textbf{Variables in the Equation} table gives the full overview of each predictors against the dependant; Read the \textbf{Exp(B)} for the odds ratio of each independent variable where the odds ratio can be interpreted
+    \item The \textbf{Variables in the Equation} table gives the full overview of each predictors against the dependent; Read the \textbf{Exp(B)} for the odds ratio of each independent variable where the odds ratio can be interpreted
         \begin{itemize}
             \item OR $>$ 1: Factor is associated with increased odds (risk) of the outcome
             \item OR = 1: Factor is not associated with the outcome
