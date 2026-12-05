@@ -332,8 +332,8 @@ ggplot(data = total_smoker_activity, aes(fsmoker, fphy_activity, fill = pct_with
     ) +
     labs(
         x = 'Smoking status',
-        y = 'Level of physical activity',
-        title = 'Heatmap of cross tabulation between smoking status \n and level of physical activity'
+        y = 'Level of physical activity'
+        # title = 'Heatmap of cross tabulation between smoking status \n and level of physical activity'
     ) +
     theme_minimal() +
     theme(
@@ -342,6 +342,8 @@ ggplot(data = total_smoker_activity, aes(fsmoker, fphy_activity, fill = pct_with
             fill = alpha('#e5e5e5', 1), linewidth = 0.2, linetype = "solid", color = "#222222"
         )
     )
+
+ggsave('assessment/demography.png')
 ```
 
 In those who never smoked and the ex smoker groups, the trends are the same where the majority have a low level of physical activity with 42.11% and 36.57% respectively, followed with high level of physical activity at 31.58% and 30.19%, then moderate levels at 18.42% and 19.67%, and the least populated with very high level of physical activity at 7.89% and 13.57%. However, for current smokers the trend is slightly different where instead of very high level of physical activity being the least frequent, it is swapped with moderate level of physical activity instead.
@@ -615,12 +617,12 @@ ggplot(
         ), show.legend = FALSE
     ) +
     geom_point(size = 1.3, show.legend = FALSE) +
-    facet_wrap(~ fphy_activity) + 
+    facet_wrap(~ fphy_activity, nrow=4) + 
     scale_colour_manual(values = c("#E69F00", "#56B4E9", "#CC79A7")) +
     labs(
         x = 'Visit',
         y = 'Distance walked in 6 minutes (m)',
-        title = 'Distance walked in 6 minutes per visit per smoker and physical activity level',
+        # title = 'Distance walked in 6 minutes per visit per smoker and physical activity level',
         colour = 'Smoking status',
         caption = 'Errorbar denotes the 95% confidence interval'
     ) +
@@ -628,6 +630,8 @@ ggplot(
         plot.title = element_text(hjust = 0.5),
         strip.background = element_rect(fill = "#CDDCDD")
     )
+
+ggsave('assessment/analysis-2.png',width = 5, height = 7.5, dpi = 300)
 ```
 
 Taking into account both exposures of interest, smoking status and level of physical activity the performance or the 6 minutes walk distance differs significantly across the groups. Overall, participants with very high physical activity level had the highest overall performance, followed with participants with low physical activity level, high physical activity, and moderate physical activity level. Additionally, in all the physical activity levels and within each smoking groups there are no visible positive nor negative trends and tend to stagnate, except in those who are current smoker but have a very high physical activity level where it trends downwards. In all the physical activity levels, current smokers almost consistently had the lowest 6 minutes walk distance. Overall, from the graphs alone, physical activity level has a greater effect to the 6 minutes walk distance compared to smoking status.
