@@ -1384,6 +1384,9 @@
         source = source.replace(/^<svg/, '<svg xmlns="http://www.w3.org/2000/svg"');
       }
 
+      // SVG image decoding needs intrinsic dimensions to rasterize its viewBox.
+      source = source.replace(/^<svg/, '<svg width="520" height="520"');
+
       const svgBlob = new Blob([source], { type: "image/svg+xml;charset=utf-8" });
       const url = URL.createObjectURL(svgBlob);
       const img = new Image();
@@ -1400,7 +1403,9 @@
         // White background
         ctx.fillStyle = "#ffffff";
         ctx.fillRect(0, 0, 520, 520);
-        ctx.drawImage(img, 0, 0);
+        // SVG image intrinsic sizing can vary by browser; constrain the source
+        // to the wheel's viewBox so drawing never crops to its upper-left.
+        ctx.drawImage(img, 0, 0, 520, 520);
 
         URL.revokeObjectURL(url);
         canvas.toBlob((blob) => {
