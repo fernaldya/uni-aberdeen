@@ -478,4 +478,89 @@ Evaluate the,
     \item \textbf{Don't adjust for everything}: Mediators and colliders are not confounders and adjusting for them creates bias
 \end{itemize}
 
+\section{Part 4}
+\subsection{Causation}
+Causation is tied to association with extra steps. Starting from association, it is the relationship between an exposure and an outcome where exposure is the factor of interest and outcome is the health-related state or event. The measure of association is a relationship between exposure and outcome quantified by: correlation coefficient, odds ratio, risk ratio, hazards ratio.
+
+There are four possibilities in determining the validity of result from analysis:
+\begin{itemize}
+    \item True causative finding
+    \item Association due to chance
+    \item Association due to bias
+    \item Association due to confounding
+\end{itemize}
+\mbox{}
+It is important to note that association does not necessarily mean causation, 
+\begin{itemize}
+    \item US per capita American cheese consumption correlates with Masters degree in health related subject, i.e. higher cheese consumption, higher likelihood of having a masters degree $\rightarrow$ Chance
+    \item Cities with more electric cars have more coffee shops $\rightarrow$ Confounding; Possibly due to cities with more electric cars tend to be richer
+    \item Small hospitals have higher survival rates for heart attack patients than large hospitals $\rightarrow$ Selection bias
+\end{itemize}
+\mbox{} \\ \\
+
+\subsubsection{Reverse causation}
+Reverse causation is when instead of the exposure causing the outcome, the exposure is caused by the outcome. E.g. \textit{People who have more energy tend to exercise more}, this comes from the incorrect inconclusion \textit{Exercising causes people to have energy}, where in reality the reverse happened: \textit{People who already feel energetic are more likely to exercise}.
+\\ \\ \\
+
+Causation can be assessed but it is generally hard to do so because of chance, confounders or bias that are not obvious. The \textbf{Bradford Hill} criteria exists to determine causality,
+\begin{itemize}
+    \item \textbf{Temporality}: Does the exposure come before the outcome? \textbf{This is the only essential criteria}
+    \item \textbf{Strength}: Strong association is more convincing than a weak association
+    \item \textbf{Consistency}: Evidence from multiple studies is stronger
+    \item \textbf{Biological Gradient}: A dose-response relationship
+    \item \textbf{Specificity}: A single factor associated with a single outcome
+    \item \textbf{Biological Plausibility}: Is there a plausible biological mechanism?
+    \item \textbf{Coherence}: Does the association conflict with current knowledge?
+    \item \textbf{Experiment}: E.g. Removing the exposur elead to lower risk of outcome
+    \item \textbf{Analogy}: If a similar exposure causes a similar outcome
+\end{itemize}
+\mbox{}
+The Bradford Hill criteria is limited because while it is useful, it is outdated because it doesn't account for bias or confounding and this criteria was created before evidence-based medicine.
+\\ \\
+\subsubsection{Triangulation}
+Triangulation is strengthening the causal inferences (more evidence) by combining results from several different methodologies assuming each methodology has different and largely unrelated biases (different approach), i.e. Using different approach to further support the possibility of causal relationship.
+
+\subsubsection{Multi-cause paradigm}
+It is highly unlikely that an outcome is caused by only one exposure. More often, it is a combination of factors, e.g. Ischaemic heart disease is caused by genetic risk factor, age, smoking, high bp, lifestyle.
+\\ \\
+A \textbf{necessary cause} must be present for a disease to develop and a \textbf{sufficient cause}, if present, will guarantee the disease in occurring. E.g. HIV infection,
+\begin{itemize}
+    \item HIV virus = Necessary cause
+    \item HIV virus + host susceptibility + sexual contact = A set of sufficient cause
+    \item HIV virus + host susceptibility + blood contact = Another set of sufficient cause
+\end{itemize}
+
+\subsubsection{Causal diagrams / Directed Acyclic Graphs}
+DAGs consist of exposure (or intervention), outcome, covariates (confounders; measured or unmeasured) and the arrows show assumed direction of causal effect. Furthermore, there should not be any loops. Important terms in DAGs,
+\begin{itemize}
+    \item \textbf{Confounder}: Common cause of both exposure and outcome (two arrows out from this node; fork; open by default)
+    \item \textbf{Collider}: Common effect of two other variables (two arrows in to this node)
+    \item \textbf{Mediator}: In the causal pathway between exposure and outcome (one arrow in, one arrow out; chain; open by default)
+    \item \textbf{Open path}: Flow of influence along the path without a collider
+    \item \textbf{CLosed path}: Blocked by a collider
+    \item \textbf{Back-door path}: Start with arrow pointing to exposure, end with arrow pointing to the outcome -- Represents confounding rather than causation
+\end{itemize}
+\mbox{}
+Adjusting for a variable here means holding that variable constant.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{data-interpretation-3-1.png}
+    \label{fig:q3}
+\end{figure}
+The paths:
+\begin{itemize}
+    \item $E \leftarrow A \rightarrow C \rightarrow D$ is open because there are no colliders along the path
+    \item $E \leftarrow A \rightarrow C \leftarrow B \rightarrow D$ is closed because C (collider) blocks the flow of association
+    \item $E \leftarrow C \leftarrow B \rightarrow D$ is open because there are no colliders along the path
+    \item $E \leftarrow C \rightarrow D$ is open
+\end{itemize}
+\mbox{} \\
+For total effect,
+\begin{itemize}
+    \item Confounder: Adjust (closing the path)
+    \item Mediator: Do not adjust (keeps the path open)
+    \item Collider: Do not adjust (Keeps path closed) 
+\end{itemize}
+
 \end{document}
