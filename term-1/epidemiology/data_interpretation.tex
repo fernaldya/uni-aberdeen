@@ -1,0 +1,91 @@
+\documentclass{article}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{multirow}
+\usepackage{hyperref}
+\usepackage[en-GB]{datetime2}
+\DTMlangsetup[en-GB]{ord=omit}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    urlcolor=blue
+}
+
+\title{Epidemiology - Data Interpretation}
+\author{Fernaldy}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\section{Part 1}
+\subsection{Chance}
+Since sampling is done for a study, it may not always completely represent the true population. There's a \textbf{chance} here that the sample collected may be significant and another sample collected be not significant due to random sampling. 
+\begin{itemize}
+    \item Standard error is the standard deviation of the sampling distribution, calculated by $SE = \dfrac{s}{\sqrt{n}}$ or for proportion $SE_{\text{proportion}} = \sqrt{\dfrac{p \times (1-p)}{n}}$
+    \item The p-value gives the probability of observing the results (or more extreme) if the null hypothesis is true
+    \item The confidence interval gives the estimate of precision around the result, e.g. we are 95\% confident that the true result (population paramater) is between the confidence interval, calculated by 95\% $CI_{\text{proportion}} = p \pm (1.96 \times SE)$
+\end{itemize}
+Example question on proportion and CI:
+\begin{table}[H]
+\centering
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{|l|ll|l|}
+\hline
+\multicolumn{1}{|c|}{\multirow{2}{*}{\textbf{MSK Disease}}} &
+  \multicolumn{2}{c|}{\textbf{Still employed at 5 years}} &
+  \multicolumn{1}{c|}{\multirow{2}{*}{\textbf{Total}}} \\ \cline{2-3}
+\multicolumn{1}{|c|}{} &
+  \multicolumn{1}{c|}{\textbf{No}} &
+  \multicolumn{1}{c|}{\textbf{Yes}} &
+  \multicolumn{1}{c|}{} \\ \hline
+\textbf{No}  & \multicolumn{1}{l|}{54} & 216 & 270 \\ \hline
+\textbf{Yes} & \multicolumn{1}{l|}{75} & 96  & 171 \\ \hline
+\end{tabular}%
+}
+\label{tab:example-1}
+\end{table}
+\mbox{} \\
+Calculate the
+\begin{enumerate}
+    \item Prevalence and 95\% CI in exposed group
+    \item Prevalence and 95\% CI in non-exposed group
+    \item The difference between groups, and the 95\% confidence interval around the difference.
+\end{enumerate}
+\mbox{} \\
+\textbf{Answers} \\
+1. Prevalence and 95\% CI in exposed group
+\begin{itemize}
+    \item Prevalence (case) = $\dfrac{75}{171} = 0.4386$
+    \item Prevalence (non-case) = $1 - 0.4386 = 0.5614$
+    \item SE = $\sqrt{\dfrac{0.4386 \times 0.5614}{171}} = 0.038$
+    \item 95\% CI = $0.4386 \pm (1.96 \times 0.038) = 0.4386 \pm 0.07748 = (0.36112, 0.51608)$ or 36.1\% to 51.6\%
+\end{itemize}
+The prevalence of job loss among those who have MSK disease is 43.9\% and we are 95\% confident that the true prevalence in the population is between 36.1\% to 51.6\%.
+\mbox{} \\ \\
+2. Prevalence and 95\% CI in non-exposed group
+\begin{itemize}
+    \item Prevalence (case) = $\dfrac{54}{270} = 0.20$
+    \item Prevalence (non-case) = $1 - 0.20 = 0.80$
+    \item SE = $\sqrt{\dfrac{0.20 \times 0.80}{270}} = 0.0243$
+    \item 95\% CI = $0.20 \pm (1.96 \times 0.0243) = 0.20 \pm 0.0476 = (0.1524, 0.2476)$ or 15.2\% to 24.8\%
+\end{itemize}
+The prevalence of job loss among those who do not have MSK disease is 20\% and we are 95\% confident that the true prevalence in the population is between 15.2\% to 24.8\%.
+\mbox{} \\ \\
+3. The difference between groups, and the 95\% confidence interval around the difference.
+\begin{itemize}
+    \item Prevalence (case) = $0.4386 - 0.20 = 0.2386$
+    \item Prevalence (non-case) = $1 - 0.2386 = 0.7614$
+    \item SE = $\sqrt{\dfrac{0.4386 \times 0.5614}{171} + \dfrac{0.20 \times 0.80}{270}} = 0.0451$
+    \item 95\% CI = $0.2386 \pm (1.96 \times 0.0451) = 0.2386 \pm 0.0884 = (0.1502, 0.3270)$ or 15.0\% to 32.7\%
+\end{itemize}
+The difference in prevalence is 23.9\% and we are 95\% confident that the true prevalence difference in the population is between 15.0\% to 32.7\%.
+\mbox{} \\ \\
+4. Risk ratio where the 95\% CI around the risk ratio is 1.64 to 2.94 and the $p < 0.001$
+\begin{itemize}
+    \item Risk ratio (RR) = $\dfrac{0.4386}{0.20} = 2.193$
+\end{itemize}
+Workers with the MSK disease had 2.19 times the risk of leaving the workforce over the 5-year period compared to workers without the MSK disease. Since the p-value is significant, the null hypothesis would be rejected and thus there is a significant difference in the difference in the proportion of job loss with MSK disease in the population. We are 95\% confident that the true risk ratio in the population is between 1.64 to 2.94.
+
+\end{document}
