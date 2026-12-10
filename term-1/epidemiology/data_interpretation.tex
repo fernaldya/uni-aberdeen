@@ -2,10 +2,13 @@
 \usepackage{amsmath}
 \usepackage{graphicx}
 \usepackage{float}
+\usepackage{booktabs}
 \usepackage{multirow}
 \usepackage{hyperref}
+\usepackage{fullpage}
 \usepackage[en-GB]{datetime2}
 \DTMlangsetup[en-GB]{ord=omit}
+\graphicspath{{./images}}
 \hypersetup{
     colorlinks=true,
     linkcolor=blue,
@@ -87,5 +90,392 @@ The difference in prevalence is 23.9\% and we are 95\% confident that the true p
     \item Risk ratio (RR) = $\dfrac{0.4386}{0.20} = 2.193$
 \end{itemize}
 Workers with the MSK disease had 2.19 times the risk of leaving the workforce over the 5-year period compared to workers without the MSK disease. Since the p-value is significant, the null hypothesis would be rejected and thus there is a significant difference in the difference in the proportion of job loss with MSK disease in the population. We are 95\% confident that the true risk ratio in the population is between 1.64 to 2.94.
+
+\section{Part 2}
+\subsection{Quality of Measurements}
+Measurement quality is determined by \textbf{Validity} and \textbf{Reliability}. 
+\subsubsection{Validity}
+Validity talks about the accuracy of the measurement with the domains:
+\begin{itemize}
+    \item \textbf{Conceptual}: Clear concept of what is measured; e.g. Impairment vs functional limitation vs handicap
+    \item \textbf{Content (scales)}: Are all aspects of construct captured
+    \item \textbf{Convergent}: Does it correlate appropriately with other measure
+    \item \textbf{Criterion}: How does it compare with gold standard
+\end{itemize}
+\mbox{} \\
+\textbf{Criterion validity}, comparing the new measure with the reference (gold) standard) in terms of either outcome or exposure to assess the new measure.
+\begin{table}[H]
+\centering
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lll}
+\cline{2-3}
+\multicolumn{1}{l|}{}                     & \multicolumn{2}{l|}{\textbf{Reference standard}}                          \\ \hline
+\multicolumn{1}{|l|}{\textbf{New Measure}} & \multicolumn{1}{l|}{\textbf{Outcome}} & \multicolumn{1}{l|}{\textbf{No outcome}} \\ \hline
+\multicolumn{1}{|l|}{\textbf{Outcome}}    & \multicolumn{1}{l|}{True positive}  & \multicolumn{1}{l|}{False positive} \\ \hline
+\multicolumn{1}{|l|}{\textbf{No outcome}} & \multicolumn{1}{l|}{False negative} & \multicolumn{1}{l|}{True negative}  \\ \hline
+                                          &                                     &                                    
+\end{tabular}%
+}
+\end{table}
+\mbox{} \\
+This concept follows the sensitivity and specificity on the new measure where
+\begin{table}[H]
+\centering
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{l|ll|l}
+\cline{2-3}
+                                          & \multicolumn{2}{l|}{\textbf{Reference standard}} &                          \\ \cline{1-3}
+\multicolumn{1}{|l|}{\textbf{New Measure}} & \multicolumn{1}{l|}{\textbf{Outcome}} & \textbf{No outcome} &  \\ \hline
+\multicolumn{1}{|l|}{\textbf{Outcome}}    & \multicolumn{1}{l|}{a}            & b            & \multicolumn{1}{l|}{a+b} \\ \hline
+\multicolumn{1}{|l|}{\textbf{No outcome}} & \multicolumn{1}{l|}{c}            & d            & \multicolumn{1}{l|}{c+d} \\ \hline
+                                          & \multicolumn{1}{l|}{a+c}          & b+d          &                          \\ \cline{2-3}
+\end{tabular}%
+}
+\end{table}
+\begin{itemize}
+    \item \textbf{Sensitivity}: Proportion \textbf{with outcome} correctly identified by new measure: $\dfrac{a}{a+c}$
+    \item \textbf{Specificity}: Proportion \textbf{without outcome} correctly identified by new measure: $\dfrac{d}{b+d}$
+    \item \textbf{Positive predictive value, PPV}: \textbf{Positive} (outcome) proportion by new measure who actually \textbf{have} the outcome: $\dfrac{a}{a+b}$
+    \item \textbf{Negative predictive value, NPV}: \textbf{Negative} (no-outcome) proportion by new measure who actually \textbf{don't have} the outcome: $\dfrac{d}{c+d}$
+\end{itemize}
+\mbox{} \\
+From sensitivity and specificity, trade offs and cut offs usually exist where higher sensitivity usually means lower specificity and vice versa. This trade off is important for screening, where the focus is usually on avoiding too many false positives.
+\begin{itemize}
+    \item \textbf{Type I error (False positive)}: The new measure identified it as positive but the actual outcome is negative; i.e. False positive implies the tested positive is false
+    \item \textbf{Type II error (False negative)}: The new measure identified it as negative but the actual outcome is positive; i.e. False negative implies the tested negative is false
+\end{itemize}
+\mbox{} \\
+\begin{table}[H]
+\centering
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{l|ll|ll|}
+\cline{2-5}
+                                                   & \multicolumn{2}{l|}{\textbf{Pain prevalence 10\%}} & \multicolumn{2}{l|}{\textbf{Pain prevalence 50\%}} \\ \hline
+\multicolumn{1}{|l|}{\textbf{Measure}}             & \multicolumn{1}{l|}{\textbf{Pain}} & \textbf{No Pain} & \multicolumn{1}{l|}{\textbf{Pain}} & \textbf{No Pain} \\ \hline
+\multicolumn{1}{|l|}{\textbf{Pain score positive}} & \multicolumn{1}{l|}{8}    & 9       & \multicolumn{1}{l|}{40}            & 5                \\ \hline
+\multicolumn{1}{|l|}{\textbf{Pain score negative}} & \multicolumn{1}{l|}{2}            & 81            & \multicolumn{1}{l|}{10}            & 45           \\ \hline
+\end{tabular}%
+}
+\end{table}
+\begin{itemize}
+    \item Sensitivity: $\dfrac{8}{8+2} \text{ or } \dfrac{40}{40+10} = 80\%$
+    \item Specificity: $\dfrac{81}{81+9} \text{ or } \dfrac{45}{45+5} = 90\%$
+    \item NPV (10\% Pain prevalence): $\dfrac{81}{81+2} = 98\%$
+    \item PPV (10\% Pain prevalence): $\dfrac{8}{8+9} = 47\%$
+    \item NPV (50\% Pain prevalence): $\dfrac{45}{45+10} = 82\%$
+    \item PPV (50\% Pain prevalence): $\dfrac{40}{40+5} = 89\%$
+\end{itemize}
+
+\subsubsection{Reliability}
+Reliability is the consistency (precision) of the measure, i.e. Does the measure give the same output (outcome) when done repeatedly? This gives confidence on the data collected. It is split into multiple types,
+\begin{itemize}
+    \item \textbf{Intra-subject variability}: Fluctuation in repeated measurements
+    \item \textbf{Intra-observer variability}: Change equipment / Interpretation; i.e. When measuring the same object repeatedly, does the result stay the same?
+    \item \textbf{Inter-observer}: Different observers, i.e. When observed by someone else, does the result stay the same?
+\end{itemize}
+\mbox{} \\
+Assessing reliability is done by comparing 
+\begin{itemize}
+    \item intra-subject and intra-observer
+    \item inter-observer and rater: Measured by its kappa value (The measure of agreement between the two observers)
+\end{itemize}
+\mbox{}
+The kappa value can be calculated by 
+\begin{table}[H]
+\centering
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{ll|ll|}
+\cline{3-4}
+                       &                    & \multicolumn{2}{l|}{\textbf{Doctor B}}                    \\ \cline{3-4} 
+                       &                    & \multicolumn{1}{l|}{\textbf{Cancer}} & \textbf{No cancer} \\ \hline
+\multicolumn{1}{|l|}{\multirow{2}{*}{\textbf{Doctor A}}} & \textbf{Cancer} & \multicolumn{1}{l|}{1} & 1 \\ \cline{2-4} 
+\multicolumn{1}{|l|}{} & \textbf{No cancer} & \multicolumn{1}{l|}{1}               & 7                  \\ \hline
+\end{tabular}%
+}
+\end{table}
+\mbox{}
+\begin{equation*}
+    \kappa = \dfrac{p_o - p_e}{1 - p_e}
+\end{equation*}
+
+\begin{itemize}
+    \item $p_o = \dfrac{1+7}{10} = 0.80$, where $p_o$ is the observerd agreement
+    \item $p_e = p_{\text{cancer}} + p_{\text{no cancer}}$ where, \begin{itemize}
+        \item $p_{\text{cancer}} = \dfrac{\text{Doctor A Cancer Total}}{N} \times \dfrac{\text{Doctor B Cancer Total}}{N} = \dfrac{2}{10} \times \dfrac{2}{10} = 0.04$
+        \item $p_{\text{no cancer}} = \dfrac{\text{Doctor A No Cancer Total}}{N} \times \dfrac{\text{Doctor B No Cancer Total}}{N} = \dfrac{8}{10} \times \dfrac{8}{10} = 0.64$
+    \end{itemize}
+    \item $p_e = 0.04 + 0.64 = 0.68$
+    \item $\kappa = \dfrac{0.80 - 0.68}{1 - 0.68} = \dfrac{0.12}{0.32} = 0.375$
+\end{itemize}
+
+\mbox{} \\
+and interpreted as such
+\begin{table}[H]
+\centering
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{|l|l|}
+\hline
+\textbf{Kappa value}        & \textbf{Interpretation} \\ \hline
+$\leq 0.20$                 & Poor                    \\ \hline
+$0.21 \leq \kappa \leq 0.40$ & Fair                    \\ \hline
+$0.41 \leq \kappa \leq 0.60$ & Moderate                \\ \hline
+$0.61 \leq \kappa \leq 0.80$ & Good                    \\ \hline
+$> 0.80$                  & Very good               \\ \hline
+\end{tabular}%
+}
+\end{table}
+\mbox{} \\
+
+Reliability can be improved by
+\begin{itemize}
+    \item Clear protocol
+    \item Standardised method of assessment or equipment
+    \item Training the observers / raters
+    \item Choosing good measurement tools
+    \item Measure multiple times and take the average, e.g. measure BP twice and take the average
+    \item Find the possible discrepancy (error) and fix them
+\end{itemize}
+\mbox{} \\
+
+When measurement error exists, it can cause misclassificaiton in the exposure / outcome and either be differential or non-differential,
+\begin{itemize}
+    \item \textbf{Differential}: The misclassification happens more or less (not equal) in one group (exposure); This can bias against the null hypothesis (false association)
+    \item \textbf{Non-differential}: The misclassification happens equally in both groups; Usually bias towards null hypothesis (no association)
+\end{itemize}
+
+\subsection{Bias}
+Bias in any \textbf{systematic} (non-random) error in the \textbf{design or conduct} of an (epidemiological) study that results in an \textbf{incorrect estimate of association} between the exposure and outcome. In terms of the impact (incorrect effect estimate), two types exist
+\begin{itemize}
+    \item Positive bias: Overestimating the magnitude of association; i.e. Bias away from the null hypothesis
+    \item Negative bias: Underestimating the magnitude of association; i.e. Bias towards the null hypothesis
+\end{itemize}
+\mbox{}
+Potential sources of bias must be identified during the study design because it can't be adjusted for at analysis. Large sample size do not protect against bias. Types of bias include (but not limited to)
+\begin{itemize}
+    \item \textbf{Selection bias}: Systematic differences in the characteristics of the participants such that the study population may not be representative of the target population, or in a mutli-group setting the group characteristics vary largely, this can occur during recruitment and during the study, \begin{itemize}
+        \item Recruitment bias: Occurs when recruiting participants; e.g. People who take part in epidemiological studies tend to be systematically different from those who do not: better education, more health conscious, people who don't respond to questionnaire typically may have more exposure (tobacco, alcohol), workers tend to be healthier than the general population (to be able to work)
+        \item Retainment / retention bias: Occurs when too many participants drop out more from one group creating an imbalance
+        \item When selection bias happens it can reduce both internal validity (when the comparison group is not comparable to the intervention group) and external validity (when the study population is not representative of the target population)
+        \item Selection bias can be minimised by: randomisation to ensure everyone has equal chance of being selected, examine response rate on non-responders for systematic differences, minimise attrition by simplifying protocol in cohort studies, ensure controls represent the population that produced cases in case-control study
+        \item Selection bias happens in the design stage of a study
+    \end{itemize}
+    \item \textbf{Information bias}: Error in the measurement of exposure or outcome resulting in systematic differences between the two groups and typically occurs in the data collection stage of a study,
+        \item Observer bias: Error in the measurement of the exposure or outcome
+        \item Recall bias: Exaggeration or underestimation in the self-reported exposure / outcome
+        \item Misclassification bias
+        \item Information bias can be mitigated by, \begin{itemize}
+            \item Blinding: The observer (the one measuring the exposure / outcome) 
+            \item Good measuring tool (minimise error in measurement)
+            \item Good measurement technique (standardised questionnaire, training interviewers to ensure consistency across interviews, minimise the time differential between exposure and interview)
+        \end{itemize}
+\end{itemize}
+
+\section{Part 3}
+\subsection{Confounding}
+Confounding is distortion of the association due to other factors (rather than the factor of interest), e.g. Coffee drinking is associated with risk of gastric cancer, but what actually happened was people who drink coffee usually also smokes and smoking is linked to cancer. 
+\begin{figure}[H]
+    \centering
+    \includegraphics{data-interpretation-3-1.png}
+    \caption{DAG}
+    \label{fig:dag}
+\end{figure}
+Where a confounder
+\begin{itemize}
+    \item Must be associated with the exposure of interest 
+    \item Must be associated with the outcome of interest
+    \item Must not be on the causal pathway between exposure and interest
+    \item i.e. It points to both the exposure and outcome (Parent)
+    \item e.g. E: Exposure; D: Interest; C: Confounder
+\end{itemize}
+\mbox{} \\
+
+Types of confounding are:
+\begin{itemize}
+    \item Positive confounding: Confounding effect makes association seem stronger
+    \item Negative confounding: Confounding effect makes association seem weaker
+    \item Partial confounding: Association still exists even when the confounder effect is removed; e.g. Poor stratification such as smoker vs non-smoker instead of cigarettes per day (possible stronger association related with amount smoked per day)
+    \item Residual confounding: Remaining (usually unmeasured) confounding after controlling for the known confounding effect
+\end{itemize}
+\mbox{}
+and confounding can be controlled in the study stages:
+\begin{itemize}
+    \item Study design: \begin{itemize}
+        \item Restriction: Limiting recruitment to people in a single strata of a confounding variable, e.g. restricting the study to only non-smokers, limiting age of eligibility
+        \item Matching: To ensure similar characteristics of case and controls
+        \item Randomisation
+    \end{itemize}
+    \item Analsysi: \begin{itemize}
+        \item Stratification: Adjusting the analysis for the confounder; i.e. Splitting the analysis according to smoker type
+        \item Regression: Regression model can deal with multiple confounders by adjusting each variable in the analysis for the confounding effects of other variables
+    \end{itemize}
+\end{itemize}
+
+\subsection{Effect modification}
+Effect modification (or interaction) occurs when the causal effect of the exposure on the outcome is modified by another variable. For example in the study of association between lung cancer (outcome) and smoking (exposure), asbestos acts as the effect modifier because the association between smoking and lung cancer is stronger in those who have been exposed to asbestos than those not exposed. Effect modification can be assessed by:
+\begin{itemize}
+    \item Stratification: \begin{itemize}
+        \item Assess association in strata of the potential effect modifier
+        \item If no effect modification occured, the rate ratio will only vary by chance
+        \item If effect modification occured, the rate ratio will be different according to the levels of the effect modifier
+    \end{itemize}
+    \item Interaction testing in multivariate models: \begin{itemize}
+        \item Can assess interval variables
+        \item Relatively low power
+    \end{itemize}
+\end{itemize}
+
+\subsubsection{Examples}
+1. Case-control study of coffee, smoking and gastric cancer: 150 cases, 250 controls
+\begin{table}[H]
+\centering
+\begin{tabular}{|l|l|l|}
+\hline
+\textbf{All}       & \textbf{Case} & \textbf{Control} \\ \hline
+\textbf{Coffee}    & 90            & 80               \\ \hline
+\textbf{No Coffee} & 60            & 170              \\ \hline
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\begin{tabular}{|l|l|l|}
+\hline
+\textbf{Smokers}       & \textbf{Case} & \textbf{Control} \\ \hline
+\textbf{Coffee}    & 80            & 40               \\ \hline
+\textbf{No Coffee} & 20            & 10              \\ \hline
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\begin{tabular}{|l|l|l|}
+\hline
+\textbf{Non-smoker}       & \textbf{Case} & \textbf{Control} \\ \hline
+\textbf{Coffee}    & 10            & 40               \\ \hline
+\textbf{No Coffee} & 40            & 160              \\ \hline
+\end{tabular}
+\end{table}
+\mbox{} \\
+Evaluate: \begin{enumerate}
+    \item Crude odds ratio
+    \item OR among smokers and non-smokers
+    \item Is smoking a confounder, effect modifier, both or neither?
+    \item Confounder criteria
+\end{enumerate}
+\mbox{}
+The odds ratio can be quickly calculated by $OR = \dfrac{a \times d}{b \times c}$
+\mbox{} \\ \\
+\textbf{Answers} \\
+1.1. Crude odds ratio; Unadjusted odds ratio (all)
+\begin{equation*}
+    \text{Crude odds ratio} = \dfrac{90 \times 170}{60 \times 80} = 3.1875
+\end{equation*}
+\mbox{}
+1.2. OR among smokers and non-smokers
+\begin{itemize}
+    \item \begin{equation*}
+        OR_{\text{smoker}} = \dfrac{80 \times 10}{40 \times 20} = 1.0
+    \end{equation*}
+    \item \begin{equation*}
+        OR_{\text{non-smoker}} = \dfrac{10 \times 160}{40 \times 40} = 1.0
+    \end{equation*}
+\end{itemize}
+\mbox{}
+1.3. Confounder / effect modifier / both / neither?
+\begin{itemize}
+    \item Strata OR is equal $\rightarrow$ Not an effect modifier
+    \item Strata OR differ from crude OR $\rightarrow$ A confounder
+\end{itemize}
+\mbox{}
+1.4. Confounder criteria
+\begin{itemize}
+    \item Linked to coffee: Yes, among controls: 50\% ($\dfrac{40}{80}$) of coffee drinkers smoke, but only 6\% ($\dfrac{10}{170}$) of non-drinkers smoke
+    \item Linked to gastric cancer: Yes, among non-coffee drinkers: Odds of gastric cancer in smokers = 2.0 ($\dfrac{20}{10}$) and the odds of gastric cancer in non-smokers = 0.25 ($\dfrac{40}{160}$), so the OR is $\dfrac{2.0}{0.25} = 8$; Smokers have 8 times the odds of cancer
+    \item On the causal pathway? No, coffee does not make people smoke
+\end{itemize}
+\mbox{}
+All criteria met, so smoking is a confounder
+\mbox{} \\ \\
+
+2. Cohort study: 9,000 women followed for 10 years, outcome: heart attack; Pill use, smoking, heart attack
+\begin{table}[H]
+\centering
+\begin{tabular}{|l|l|l|l|l|}
+\hline
+\textbf{Strata} & \textbf{Pill use} & \textbf{Women (n)} & \textbf{Heart attack} & \textbf{Risk per 1,000} \\ \hline
+\multirow{2}{*}{\textbf{Non-smoker}} & Yes & 2,000 & 8  & $\dfrac{8}{2000} = 4$   \\ \cline{2-5} 
+                                     & No  & 4,000 & 8  & $\dfrac{8}{4000} = 2$   \\ \hline
+\multirow{2}{*}{\textbf{Smoker}}     & Yes & 1,000 & 30 & $\dfrac{30}{1000} = 30$ \\ \cline{2-5} 
+                                     & No  & 2,000 & 10 & $\dfrac{10}{2000} = 5$  \\ \hline
+\end{tabular}
+\end{table}
+\mbox{} \\
+Evaluate the,
+\begin{enumerate}
+    \item Risk, RR, RD in each strata
+    \item Crude RR
+    \item Confounding, effect modification or both?
+    \item Which measure should be considered for a policymaker?
+\end{enumerate}
+\mbox{} \\
+1.1 Risk, RR, RD for each strata
+\begin{itemize}
+    \item Risk is on the last column in the table
+    \item $RR_{\text{Non-smoker}} = \dfrac{4 \text{ per 1000}}{2 \text{ per 1000}} = 2$
+    \item $RR_{\text{smoker}} = \dfrac{30 \text{ per 1000}}{5 \text{ per 1000}} = 6$
+    \item $RD_{\text{Non-smoker}} = 4 - 2 = 2 \text{ per 1000}$
+    \item $RD_{\text{Non-smoker}} = 30 - 5 = 25 \text{ per 1000}$
+\end{itemize}
+\mbox{}
+1.2 Crude RR
+\begin{itemize}
+    \item $Risk_{\text{pill}} = \dfrac{8 + 30}{2000 + 1000} = \dfrac{38}{3000} = 12.67$ per 1000
+    \item $Risk_{\text{no pill}} = \dfrac{8 + 10}{4000 + 2000} = \dfrac{18}{6000} = 3$ per 1000
+    \item $RR = \dfrac{12.67}{3} = 4.22$
+\end{itemize}
+\mbox{}
+1.3 Confounding / effect modifier / both?
+\begin{itemize}
+    \item RR smoker different with RR non-smoker $\rightarrow$ Effect modifier
+    \item RR strata different with RR crude but the proportion of smokers in both groups is equal (1000/3000 among pill users and 2000/6000 among no-pill user) $\rightarrow$ Not confounder
+    \item i.e. $RR_{\text{non-smoker}} \le RR_{\text{crude}} \le RR_{\text{smoker}} \rightarrow$ typically implies effect modification without confounding
+\end{itemize}
+\mbox{} \\ \\
+
+3. Which one is confounder and effect modifier?
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{data-interpretation-3-2.png}
+    \label{fig:q3}
+\end{figure}
+\begin{itemize}
+    \item Image 1 is confounding because smoking is a parent of both coffee and gastric cancer; i.e. Smoking points to both coffee and gastric cancer
+    \item Image 2 is effect modification because asbestos changes how strong smoking causes lung cancer; i.e. Asbestos points to the pathway from smoking to lung cancer
+\end{itemize}
+\mbox{} \\ \\
+
+4. Method
+\begin{enumerate}
+    \item Hip fracture -- Case-control study of bezodiazepine use and hip fracture in adults over 70
+    \item Handwashing -- New school-based handwashing programme to reduce childhood diarrhoea
+    \item Night shifts -- Cohort of nurses: night-shift work and breast cancer
+    \item Air pollution -- Air pollution and asthma admissions using routine data, with no smoking data recorded
+\end{enumerate}
+\mbox{}
+4.a. Match on age and sex; adjust for dementia. Watch for confounding by indication
+\mbox{}
+4.b. Cluster RCT: Randomise school, not the children
+\mbox{}
+4.c. Adjust for age, children, family history, alcohol
+\mbox{}
+4.d. Use area deprivation as a proxy for smoking; admit residual confounding; test with sensitivity analysis
+
+\mbox{} \\ \\
+\subsubsection{Summary}
+\begin{itemize}
+    \item \textbf{Confounding}: Bias to remove. Measure confounders, adjust and acknowledge residual confounding
+    \item \textbf{Effect modification}: A new finding to decribe. Report strata specific estimates, state the scale, do not only limit the crude measure
+    \item \textbf{Don't adjust for everything}: Mediators and colliders are not confounders and adjusting for them creates bias
+\end{itemize}
 
 \end{document}
